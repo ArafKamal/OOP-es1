@@ -1,0 +1,89 @@
+Computer
+
+Param: string& n       string nome ----> n
+
+Costruttore -----> C('nome')
+virtual Distruttore -----> "tildaC"
+
+virtual comandi ---> "nessuno"
+virtual ore -----> 3
+
+sistema -----> "Linux"
+scheda -----> 'nome': "nessuno", 3 ore, Linux
+
+
+Portatle : virtual Computer
+
+Param: string& n -----> nome+"-P"
+
+Costruttore -------> "P"
+(non virtual) override Distruttore ----> "tidalP"
+
+Comandi override -------> "Tastiera"
+ore override -----> 6
+
+
+Tablet : Virtual Computer
+
+Param: string& n  ------> nome+"-T" 
+
+Costruttore -------> "T"
+(non virtual) override Distruttore ----> "tidalT"
+
+ore override -----> 8
+
+string sistema ------> "Android"
+
+
+Convertibile : Portatile, Tablet
+
+Parm: string -----> computer(n), portatile(n), tablet(n)
+
+Costruttore -----> "CV"
+Override distruttore ----> "tildaCV"
+
+override ore ------->  portatile ore + tablet ore / 2
+
+
+
+a)
+[1] C(Flip) P T CV
+[2] Flip: tastiera, 10, Linux
+
+[3] tastiera tastiera tastiera
+[4] Linux Android Linux
+[5] 10 6 3
+[6] C(Mini-T) T Mini-T: nessuno, 8 ore, Linux
+
+[7] ~T ~C
+[8] ~CV ~T ~P ~C
+
+b1) 14
+
+b2) Nella riga 1 stampa Flip dato che viene eseguito il costruttore padrem dato che è ereditato direttamente da convertibile. Nella riga 6 stampa Mini-T dato che viene creato un oggetto tablet, che quando viene creato, passa il nome-T al computer, diventando quindi C(Mini-T) e non C(Mini). Viene decisa come viene costruita la base virtuale dalla classe più derivante rispetto all'oggetto che si sta creando.
+
+c1) Non compila, alcuni accessi sono ambigui dato che ereditano da due computer diversi.
+
+c2) Non Compila, ci sono due override di comandi, rendendo per la classe Converitible ambigua da chi eredita.
+
+c3) Compila, cambia la [4] in [4] Linux Android Android
+
+d) Solo nella prima viene chiamata quella di Convertibile dato che c'è un legame dinamico, anche se è un puntatore di tipo diverso, è di classe Convertibile, quindi dato che nella classe Computer, il metodo ora è virtual e c'è nella classe Convertibile un override, esegue sempre quello. negli altri due casi, la funzione viene chiamata direttamente per metodo statico, quindi viene chiamta la funzione diretta della classe riferita. I :: ignorano la dinamicità di virtual, facendo quindi evidenziando la funzione specifica voluta.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
